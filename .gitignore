@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+*.pyc
+__pycache__/
+*.db
+*.sqlite
+data/
+downloads/
+.env
+.venv/
+venv/
+.DS_Store
+*.log

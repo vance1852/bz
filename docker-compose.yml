@@ -1,0 +1,36 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: bili-downloader-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - SECRET_KEY=${SECRET_KEY:-bili-downloader-secret-key}
+      - DATABASE_URL=sqlite:////app/data/bili_downloader.db
+      - DOWNLOAD_DIR=/app/downloads
+      - FLASK_ENV=production
+    volumes:
+      - ./data:/app/data
+      - ./downloads:/app/downloads
+    restart: unless-stopped
+    networks:
+      - bili-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: bili-downloader-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - bili-network
+
+networks:
+  bili-network:
+    driver: bridge
